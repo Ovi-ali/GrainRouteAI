@@ -1,0 +1,39 @@
+# GrainRoute AI - local stack: PostgreSQL+PostGIS, ASP.NET Core API, React web app.
+# Start:  docker compose up --build      Web: http://localhost:8080   API docs: http://localhost:5080/swagger
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: grainroute
+      POSTGRES_USER: grainroute
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-grainroute_dev}
+    ports: ["5432:5432"]
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grainroute -d grainroute"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development        # Development = demo data + simulated provider on
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: Host=db;Port=5432;Database=grainroute;Username=grainroute;Password=${POSTGRES_PASSWORD:-grainroute_dev}
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:-dev-only-signing-key-change-me-0123456789abcdef}
+      Cors__AllowedOrigins__0: http://localhost:8080
+    ports: ["5080:8080"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health/live || exit 1"]
+      interval: 10s
+      retries: 20
+
+  web:
+    build: ./frontend
+    depends_on: [api]
+    ports: ["8080:80"]
+
+volumes:
+  dbdata:

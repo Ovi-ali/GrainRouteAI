@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.*" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GrainRoute.Api\GrainRoute.Api.csproj" />
+    <ProjectReference Include="..\..\src\GrainRoute.Infrastructure\GrainRoute.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\GrainRoute.Application\GrainRoute.Application.csproj" />
+    <ProjectReference Include="..\..\src\GrainRoute.Domain\GrainRoute.Domain.csproj" />
+    <ProjectReference Include="..\..\src\GrainRoute.Prediction\GrainRoute.Prediction.csproj" />
+    <ProjectReference Include="..\..\src\GrainRoute.Optimization\GrainRoute.Optimization.csproj" />
+  </ItemGroup>
+
+</Project>

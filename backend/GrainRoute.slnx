@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GrainRoute.Api/GrainRoute.Api.csproj" />
+    <Project Path="src/GrainRoute.Application/GrainRoute.Application.csproj" />
+    <Project Path="src/GrainRoute.Domain/GrainRoute.Domain.csproj" />
+    <Project Path="src/GrainRoute.Infrastructure/GrainRoute.Infrastructure.csproj" />
+    <Project Path="src/GrainRoute.Optimization/GrainRoute.Optimization.csproj" />
+    <Project Path="src/GrainRoute.Prediction/GrainRoute.Prediction.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GrainRoute.Tests/GrainRoute.Tests.csproj" />
+  </Folder>
+</Solution>
